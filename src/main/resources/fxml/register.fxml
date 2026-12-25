@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.example.authapp.ui.RegisterController"
+           styleClass="root-pane">
+    <padding>
+        <Insets top="28" right="28" bottom="28" left="28"/>
+    </padding>
+
+    <VBox spacing="14" maxWidth="420" styleClass="auth-card">
+        <VBox spacing="4">
+            <Label text="Регистрация" styleClass="title-label"/>
+            <Label text="Создайте новую учётную запись (роль ROLE_USER)" styleClass="subtitle-label"/>
+        </VBox>
+
+        <Label fx:id="errorBanner" wrapText="true" styleClass="error-banner"/>
+
+        <VBox spacing="6">
+            <Label text="Имя пользователя" styleClass="field-label"/>
+            <TextField fx:id="usernameField" promptText="ivan_petrov" styleClass="text-input"/>
+        </VBox>
+
+        <VBox spacing="6">
+            <Label text="Email" styleClass="field-label"/>
+            <TextField fx:id="emailField" promptText="ivan@example.com" styleClass="text-input"/>
+        </VBox>
+
+        <VBox spacing="6">
+            <Label text="Пароль (от 8 символов, A-Z, a-z, 0-9)" styleClass="field-label"/>
+            <PasswordField fx:id="passwordField" promptText="••••••••" styleClass="text-input"/>
+        </VBox>
+
+        <VBox spacing="6">
+            <Label text="Подтверждение пароля" styleClass="field-label"/>
+            <PasswordField fx:id="confirmPasswordField"
+                           promptText="••••••••"
+                           onAction="#handleRegister"
+                           styleClass="text-input"/>
+        </VBox>
+
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Button fx:id="registerButton"
+                    text="Создать аккаунт"
+                    onAction="#handleRegister"
+                    maxWidth="Infinity"
+                    HBox.hgrow="ALWAYS"
+                    styleClass="primary-btn"/>
+            <ProgressIndicator fx:id="loadingIndicator" prefWidth="24" prefHeight="24"/>
+        </HBox>
+
+        <HBox spacing="6" alignment="CENTER">
+            <Label text="Уже есть аккаунт?" styleClass="subtitle-label"/>
+            <Hyperlink fx:id="backToLoginLink" text="Вернуться ко входу" onAction="#handleBackToLogin"/>
+        </HBox>
+    </VBox>
+</StackPane>

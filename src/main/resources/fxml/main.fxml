@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="mainRoot"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.authapp.ui.MainController"
+            styleClass="root-pane">
+
+    <left>
+        <VBox spacing="10" prefWidth="230" styleClass="sidebar">
+            <padding>
+                <Insets top="24" right="16" bottom="24" left="16"/>
+            </padding>
+
+            <Label text="Auth Desktop" styleClass="brand-label"/>
+            <Separator/>
+
+            <Button fx:id="dashboardNavButton"
+                    text="Главная панель"
+                    onAction="#handleOpenDashboard"
+                    maxWidth="Infinity"
+                    styleClass="nav-btn"/>
+
+            <Button fx:id="adminNavButton"
+                    text="Администрирование"
+                    onAction="#handleOpenAdmin"
+                    maxWidth="Infinity"
+                    styleClass="nav-btn"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <VBox spacing="4" styleClass="profile-box">
+                <Label fx:id="userNameLabel" styleClass="field-label"/>
+                <Label fx:id="userEmailLabel" styleClass="subtitle-label"/>
+                <Label fx:id="roleBadgeLabel" styleClass="badge-user"/>
+            </VBox>
+
+            <Button fx:id="logoutButton"
+                    text="Выйти (Logout)"
+                    onAction="#handleLogout"
+                    maxWidth="Infinity"
+                    styleClass="danger-btn"/>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="contentContainer">
+            <padding>
+                <Insets top="24" right="28" bottom="24" left="28"/>
+            </padding>
+
+            <VBox fx:id="dashboardView" spacing="16" styleClass="content-card">
+                <Label text="Рабочая область" styleClass="title-label"/>
+                <Label text="Авторизация прошла успешно. Все запросы к хранилищу выполняются в фоновом пуле потоков без блокировки UI."
+                       wrapText="true"
+                       styleClass="subtitle-label"/>
+                <Separator/>
+                <Label fx:id="sessionExpiryLabel" styleClass="field-label"/>
+                <HBox spacing="8">
+                    <Label text="Подсказка для проверки RBAC: сочетание Ctrl+Shift+A выполняет прямой вызов AdminView."
+                           wrapText="true"
+                           styleClass="subtitle-label"/>
+                </HBox>
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>
